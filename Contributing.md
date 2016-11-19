@@ -1,4 +1,5 @@
-How to update `lib/describe-metadata-result.json`?
+`lib/describe-metadata-result.json` is being used for offline operations (e.g. the `changeset` command) that are not related to any remote. Therefore i created a developer edition and enabled as many features as possible.
+To update `lib/describe-metadata-result.json` for a newer API version run:
 
 ```console
 $ force-dev-tool fetch
