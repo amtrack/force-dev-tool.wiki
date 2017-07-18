@@ -1,5 +1,3 @@
-# Environment Variables
-
 **1)** In a simple scenario you can inject the credentials for a default remote using the following environment variables
 
 ```console
