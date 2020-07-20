@@ -5,5 +5,7 @@ To update `lib/describe-metadata-result.json` for a newer API version run:
 $ force-dev-tool fetch
 $ force-dev-tool info | jq '.describeMetadataResult' > /tmp/describe-metadata-result.json
 $ cp /tmp/describe-metadata-result.json ./lib/describe-metadata-result.json
+$ # sort `metadataObjects` array by `xmlName` property
+$ jq '.metadataObjects|=sort_by(.xmlName)' /tmp/describe-metadata-result.json > ./lib/describe-metadata-result.json
 $ npm run fmt
 ```
