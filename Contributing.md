@@ -2,9 +2,9 @@
 To update `lib/describe-metadata-result.json` for a newer API version run:
 
 ```console
-$ force-dev-tool fetch
-$ force-dev-tool info | jq '.describeMetadataResult' > /tmp/describe-metadata-result.json
-$ # copy and sort `metadataObjects` array by `xmlName` property
-$ jq '.metadataObjects|=sort_by(.xmlName)' /tmp/describe-metadata-result.json > ./lib/describe-metadata-result.json
+$ # create a scratch org
+$ sfdx force:org:create -f config/project-scratch-def.json -a force-dev-tool-dev -s
+$ list metadata and sort `metadataObjects` array by `xmlName` property
+$ sfdx force:mdapi:describemetadata -u force-dev-tool-dev --json | jq '.result | .metadataObjects|=sort_by(.xmlName)' > ./lib/describe-metadata-result.json
 $ npm run fmt
 ```
